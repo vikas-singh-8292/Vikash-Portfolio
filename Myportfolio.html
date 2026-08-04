@@ -1,458 +1,727 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vikash Singh | React Native Developer</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vikas Singh — React Native Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-0:#070b16;
+    --bg-1:#0c1224;
+    --blue:#4f9cff;
+    --violet:#a78bfa;
+    --cyan:#5eead4;
+    --ink:#eef2f8;
+    --ink-dim:#93a0bd;
+    --ink-faint:#5c6787;
+    --glass:rgba(255,255,255,.055);
+    --glass-brd:rgba(255,255,255,.14);
+    --glass-hi:rgba(255,255,255,.35);
+    --radius:22px;
+  }
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg-0);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+    position:relative;
+  }
+  ::selection{background:rgba(79,156,255,.35);}
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
-            scroll-behavior: smooth;
-        }
+  h1,h2,h3,.display{font-family:'Sora',sans-serif;}
+  .mono{font-family:'JetBrains Mono',monospace;}
 
-        body {
-            background: #0f172a;
-            color: white;
-            overflow-x: hidden;
-        }
+  a{color:inherit;text-decoration:none;}
 
-        body::before {
-            content: '';
-            position: fixed;
-            width: 500px;
-            height: 500px;
-            background: #2563eb;
-            filter: blur(250px);
-            top: -200px;
-            left: -100px;
-            opacity: .4;
-            z-index: -1;
-        }
+  /* ---------- Ambient background ---------- */
+  .field{
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    background:
+      radial-gradient(60% 50% at 15% 8%, rgba(79,156,255,.22), transparent 60%),
+      radial-gradient(55% 45% at 88% 18%, rgba(167,139,250,.20), transparent 60%),
+      radial-gradient(50% 40% at 50% 95%, rgba(94,234,212,.14), transparent 60%),
+      linear-gradient(180deg, var(--bg-0), var(--bg-1) 45%, var(--bg-0));
+  }
+  .blob{
+    position:fixed;
+    border-radius:50%;
+    filter:blur(90px);
+    z-index:-1;
+    opacity:.55;
+    animation:drift 22s ease-in-out infinite alternate;
+  }
+  .blob.b1{width:420px;height:420px;background:radial-gradient(circle,#4f9cff,transparent 70%);top:-8%;left:-6%;}
+  .blob.b2{width:380px;height:380px;background:radial-gradient(circle,#a78bfa,transparent 70%);top:35%;right:-8%;animation-duration:26s;animation-delay:-4s;}
+  .blob.b3{width:340px;height:340px;background:radial-gradient(circle,#5eead4,transparent 70%);bottom:-10%;left:20%;animation-duration:30s;animation-delay:-9s;}
+  @keyframes drift{
+    0%{transform:translate(0,0) scale(1);}
+    50%{transform:translate(40px,-30px) scale(1.08);}
+    100%{transform:translate(-30px,20px) scale(.96);}
+  }
+  .grain{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+    mix-blend-mode:overlay;
+  }
 
-        body::after {
-            content: '';
-            position: fixed;
-            width: 500px;
-            height: 500px;
-            background: #7c3aed;
-            filter: blur(250px);
-            bottom: -200px;
-            right: -100px;
-            opacity: .4;
-            z-index: -1;
-        }
+  /* ---------- Glass core ---------- */
+  .glass{
+    position:relative;
+    background:var(--glass);
+    border:1px solid var(--glass-brd);
+    border-radius:var(--radius);
+    backdrop-filter:blur(22px) saturate(140%);
+    -webkit-backdrop-filter:blur(22px) saturate(140%);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,.12) inset,
+      0 0 0 1px rgba(255,255,255,.02) inset,
+      0 20px 50px -20px rgba(0,0,0,.6);
+    overflow:hidden;
+    isolation:isolate;
+  }
+  .glass::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    z-index:2;
+    pointer-events:none;
+    background:radial-gradient(220px 220px at var(--mx,50%) var(--my,20%), rgba(255,255,255,.22), transparent 60%);
+    opacity:0;
+    transition:opacity .4s ease;
+  }
+  .glass:hover::before{opacity:1;}
+  .glass::after{
+    content:'';
+    position:absolute;
+    top:0;left:0;right:0;height:1px;
+    background:linear-gradient(90deg, transparent, var(--glass-hi), transparent);
+    z-index:2;
+  }
 
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 20px 10%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            backdrop-filter: blur(20px);
-            background: rgba(255, 255, 255, .05);
-            z-index: 1000;
-        }
+  /* ---------- Nav dock ---------- */
+  nav{
+    position:fixed;
+    top:22px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:1000;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    padding:10px 12px;
+    border-radius:999px;
+  }
+  nav .brand{
+    font-weight:700;
+    font-size:15px;
+    padding:6px 14px 6px 6px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    color:var(--ink);
+    border-right:1px solid var(--glass-brd);
+    margin-right:4px;
+  }
+  nav .brand .dot{
+    width:9px;height:9px;border-radius:50%;
+    background:linear-gradient(135deg,var(--blue),var(--violet));
+    box-shadow:0 0 12px rgba(79,156,255,.8);
+  }
+  nav ul{list-style:none;display:flex;gap:2px;}
+  nav a{
+    font-size:13.5px;
+    font-weight:500;
+    color:var(--ink-dim);
+    padding:8px 14px;
+    border-radius:999px;
+    transition:.3s;
+    display:block;
+    white-space:nowrap;
+  }
+  nav a:hover, nav a.active{
+    color:var(--ink);
+    background:rgba(255,255,255,.09);
+  }
+  nav .contact-pill{
+    margin-left:4px;
+    font-size:13px;
+    font-weight:600;
+    padding:8px 16px;
+    border-radius:999px;
+    background:linear-gradient(135deg, rgba(79,156,255,.9), rgba(167,139,250,.9));
+    color:#050810;
+  }
+  @media(max-width:760px){
+    nav ul{display:none;}
+    nav{padding:8px 8px;}
+  }
 
-        .logo {
-            font-size: 28px;
-            font-weight: 700;
-            color: #60a5fa;
-        }
+  /* ---------- Layout helpers ---------- */
+  section{padding:150px 8%;max-width:1180px;margin:0 auto;position:relative;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--cyan);
+    margin-bottom:18px;
+  }
+  .eyebrow::before{content:'';width:22px;height:1px;background:var(--cyan);}
+  .title{font-size:clamp(32px,4vw,46px);font-weight:700;margin-bottom:14px;letter-spacing:-.01em;}
+  .title .accent{background:linear-gradient(120deg,var(--blue),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .lede{color:var(--ink-dim);font-size:16px;line-height:1.75;max-width:620px;}
 
-        nav ul {
-            display: flex;
-            gap: 30px;
-            list-style: none;
-        }
+  .hidden{opacity:0;transform:translateY(36px);transition:opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1);}
+  .show{opacity:1;transform:translateY(0);}
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            transition: .3s;
-        }
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding-top:120px;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:50px;
+    align-items:center;
+    width:100%;
+  }
+  .kicker{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;color:var(--cyan);letter-spacing:.12em;text-transform:uppercase;
+    display:flex;align-items:center;gap:10px;margin-bottom:24px;
+  }
+  .kicker .ping{position:relative;width:8px;height:8px;border-radius:50%;background:var(--cyan);}
+  .kicker .ping::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--cyan);animation:ping 2s ease-out infinite;}
+  @keyframes ping{0%{transform:scale(.6);opacity:.9;}100%{transform:scale(2.2);opacity:0;}}
 
-        nav a:hover {
-            color: #60a5fa;
-        }
+  .hero h1{
+    font-size:clamp(42px,6vw,74px);
+    font-weight:800;
+    line-height:1.03;
+    letter-spacing:-.02em;
+    margin-bottom:20px;
+  }
+  .hero h1 .accent{
+    background:linear-gradient(120deg,var(--blue) 10%,var(--violet) 55%,var(--cyan) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    background-size:200% auto;
+    animation:sheen 6s linear infinite;
+  }
+  @keyframes sheen{to{background-position:200% center;}}
 
-        .hero {
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 0 10%;
-        }
+  .role-line{
+    font-size:clamp(18px,2.2vw,24px);
+    color:var(--ink-dim);
+    font-family:'JetBrains Mono',monospace;
+    margin-bottom:26px;
+    height:32px;
+  }
+  .role-line .cursor{display:inline-block;width:2px;height:1em;background:var(--blue);margin-left:2px;vertical-align:-3px;animation:blink 1s step-end infinite;}
+  @keyframes blink{50%{opacity:0;}}
 
-        .hero-content {
-            max-width: 700px;
-            text-align: center;
-        }
+  .hero p.lede{margin-bottom:36px;}
 
-        .hero h1 {
-            font-size: 65px;
-            margin-bottom: 10px;
-        }
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:48px;}
+  .btn{
+    padding:15px 30px;
+    border-radius:999px;
+    font-weight:600;
+    font-size:14.5px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:.35s cubic-bezier(.16,1,.3,1);
+    cursor:pointer;
+    border:1px solid transparent;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--blue),var(--violet));
+    color:#050810;
+    box-shadow:0 14px 34px -12px rgba(79,156,255,.55);
+  }
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 20px 40px -12px rgba(79,156,255,.7);}
+  .btn-ghost{
+    background:var(--glass);
+    border:1px solid var(--glass-brd);
+    color:var(--ink);
+    backdrop-filter:blur(14px);
+  }
+  .btn-ghost:hover{transform:translateY(-3px);background:rgba(255,255,255,.09);}
 
-        .hero h1 span {
-            color: #60a5fa;
-        }
+  .stat-row{display:flex;gap:34px;flex-wrap:wrap;}
+  .stat b{display:block;font-family:'Sora',sans-serif;font-size:26px;font-weight:700;}
+  .stat span{font-size:12.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.08em;}
 
-        .typing {
-            font-size: 28px;
-            color: #94a3b8;
-            height: 40px;
-        }
+  /* Hero glass card - orbit */
+  .hero-card-wrap{position:relative;display:flex;justify-content:center;align-items:center;height:440px;}
+  .orbit-ring{
+    position:absolute;border:1px dashed rgba(255,255,255,.12);border-radius:50%;
+    animation:spin 40s linear infinite;
+  }
+  .orbit-ring.r1{width:340px;height:340px;}
+  .orbit-ring.r2{width:430px;height:430px;animation-duration:60s;animation-direction:reverse;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .orb-chip{
+    position:absolute;
+    padding:8px 14px;
+    border-radius:999px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    font-weight:500;
+    white-space:nowrap;
+    animation:float 5s ease-in-out infinite;
+  }
+  .orb-chip:nth-child(2){animation-delay:-1.2s;}
+  .orb-chip:nth-child(3){animation-delay:-2.4s;}
+  .orb-chip:nth-child(4){animation-delay:-3.6s;}
+  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
 
-        .hero p {
-            margin-top: 20px;
-            line-height: 1.8;
-            color: #cbd5e1;
-        }
+  .core-card{
+    width:230px;height:230px;
+    border-radius:50%;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;
+    background:var(--glass);
+    border:1px solid var(--glass-brd);
+    backdrop-filter:blur(24px);
+    box-shadow:0 0 60px -10px rgba(79,156,255,.4), inset 0 1px 0 rgba(255,255,255,.2);
+    z-index:2;
+  }
+  .core-card .avatar{
+    width:64px;height:64px;border-radius:50%;
+    background:linear-gradient(135deg,var(--blue),var(--violet));
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Sora',sans-serif;font-weight:700;font-size:22px;color:#050810;
+    margin-bottom:10px;
+  }
+  .core-card b{font-family:'Sora',sans-serif;font-size:16px;}
+  .core-card span{font-size:11.5px;color:var(--ink-faint);}
 
-        .btn {
-            display: inline-block;
-            margin-top: 30px;
-            padding: 14px 35px;
-            background: #2563eb;
-            border-radius: 50px;
-            text-decoration: none;
-            color: white;
-            transition: .3s;
-        }
+  /* ---------- About ---------- */
+  .about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;}
+  .about-grid .glass{padding:36px;}
+  .fact-list{display:flex;flex-direction:column;gap:18px;margin-top:8px;}
+  .fact{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.08);}
+  .fact:last-child{border:none;padding-bottom:0;}
+  .fact .k{font-size:12.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.08em;}
+  .fact .v{font-family:'Sora',sans-serif;font-weight:600;font-size:14.5px;text-align:right;}
 
-        .btn:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px #2563eb80;
-        }
+  /* ---------- Skills ---------- */
+  .skill-groups{display:flex;flex-direction:column;gap:26px;}
+  .skill-cat-label{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px;}
+  .chip-row{display:flex;flex-wrap:wrap;gap:10px;}
+  .chip{
+    padding:10px 18px;
+    border-radius:12px;
+    font-size:13.5px;
+    font-weight:500;
+    background:var(--glass);
+    border:1px solid var(--glass-brd);
+    backdrop-filter:blur(14px);
+    transition:.3s;
+  }
+  .chip:hover{
+    transform:translateY(-4px);
+    border-color:rgba(79,156,255,.5);
+    box-shadow:0 12px 24px -12px rgba(79,156,255,.5);
+  }
 
-        section {
-            padding: 100px 10%;
-        }
+  /* ---------- Experience ---------- */
+  .timeline{position:relative;padding-left:34px;}
+  .timeline::before{
+    content:'';position:absolute;left:6px;top:6px;bottom:6px;width:1px;
+    background:linear-gradient(180deg,var(--blue),var(--violet),transparent);
+  }
+  .tl-item{position:relative;margin-bottom:34px;}
+  .tl-item:last-child{margin-bottom:0;}
+  .tl-item::before{
+    content:'';position:absolute;left:-34px;top:6px;width:13px;height:13px;border-radius:50%;
+    background:var(--bg-0);border:2px solid var(--blue);
+    box-shadow:0 0 0 4px rgba(79,156,255,.15);
+  }
+  .tl-item .glass{padding:26px 28px;}
+  .tl-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:10px;}
+  .tl-role{font-family:'Sora',sans-serif;font-weight:700;font-size:18px;}
+  .tl-co{color:var(--blue);font-size:13.5px;font-weight:600;}
+  .tl-date{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-faint);padding:6px 12px;border:1px solid var(--glass-brd);border-radius:999px;white-space:nowrap;}
+  .tl-item ul{margin-top:10px;padding-left:18px;color:var(--ink-dim);font-size:14.5px;line-height:1.9;}
 
-        .title {
-            text-align: center;
-            font-size: 42px;
-            margin-bottom: 60px;
-        }
+  /* ---------- Projects ---------- */
+  .proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;}
+  .proj-card{padding:28px;display:flex;flex-direction:column;height:100%;}
+  .proj-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;}
+  .proj-icon{
+    width:42px;height:42px;border-radius:12px;
+    background:linear-gradient(135deg,rgba(79,156,255,.25),rgba(167,139,250,.25));
+    border:1px solid var(--glass-brd);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Sora',sans-serif;font-weight:700;font-size:15px;color:var(--cyan);
+  }
+  .proj-tag{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--ink-faint);border:1px solid var(--glass-brd);padding:4px 9px;border-radius:999px;}
+  .proj-card h3{font-family:'Sora',sans-serif;font-size:17px;margin-bottom:10px;}
+  .proj-card p{color:var(--ink-dim);font-size:13.8px;line-height:1.7;flex-grow:1;}
 
-        .about {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 50px;
-            align-items: center;
-        }
+  /* ---------- Education ---------- */
+  .edu-card{display:flex;justify-content:space-between;align-items:center;padding:32px 36px;flex-wrap:wrap;gap:16px;}
+  .edu-card .deg{font-family:'Sora',sans-serif;font-weight:700;font-size:19px;margin-bottom:6px;}
+  .edu-card .school{color:var(--ink-dim);font-size:14px;}
+  .edu-card .yrs{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan);border:1px solid var(--glass-brd);padding:8px 16px;border-radius:999px;}
 
-        .card {
-            background: rgba(255, 255, 255, .05);
-            backdrop-filter: blur(20px);
-            padding: 30px;
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, .1);
-            transition: .4s;
-        }
+  /* ---------- Contact ---------- */
+  .contact-card{padding:52px;text-align:center;}
+  .contact-card h2{font-size:clamp(28px,4vw,40px);margin-bottom:14px;}
+  .contact-card p{color:var(--ink-dim);max-width:480px;margin:0 auto 32px;}
+  .contact-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .clink{
+    display:flex;align-items:center;gap:10px;
+    padding:13px 22px;border-radius:14px;
+    background:var(--glass);border:1px solid var(--glass-brd);
+    font-size:13.8px;font-weight:500;
+    transition:.3s;
+  }
+  .clink:hover{transform:translateY(-4px);border-color:rgba(79,156,255,.5);}
+  .clink .ico{width:18px;height:18px;flex-shrink:0;}
 
-        .card:hover {
-            transform: translateY(-10px);
-        }
+  footer{
+    text-align:center;padding:38px 20px 44px;
+    color:var(--ink-faint);font-size:12.5px;
+    font-family:'JetBrains Mono',monospace;
+  }
+  footer span{color:var(--blue);}
 
-        .skill {
-            margin-bottom: 25px;
-        }
+  @media(max-width:900px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-card-wrap{height:320px;order:-1;}
+    .about-grid{grid-template-columns:1fr;}
+    section{padding:100px 6%;}
+  }
 
-        .skill h4 {
-            margin-bottom: 10px;
-        }
-
-        .progress {
-            height: 10px;
-            background: #1e293b;
-            border-radius: 50px;
-            overflow: hidden;
-        }
-
-        .progress span {
-            display: block;
-            height: 100%;
-            background: linear-gradient(90deg, #2563eb, #7c3aed);
-            width: 0;
-            transition: 2s;
-        }
-
-        .projects {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
-        }
-
-        .project-card {
-            background: rgba(255, 255, 255, .05);
-            padding: 25px;
-            border-radius: 20px;
-            transition: .4s;
-        }
-
-        .project-card:hover {
-            transform: translateY(-10px);
-        }
-
-        .project-card h3 {
-            margin-bottom: 10px;
-        }
-
-        .contact {
-            text-align: center;
-        }
-
-        .contact a {
-            color: #60a5fa;
-            text-decoration: none;
-        }
-
-        footer {
-            padding: 30px;
-            text-align: center;
-            background: #020617;
-            margin-top: 50px;
-        }
-
-        .hidden {
-            opacity: 0;
-            transform: translateY(50px);
-            transition: 1s;
-        }
-
-        .show {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        @media(max-width:768px) {
-
-            .hero h1 {
-                font-size: 40px;
-            }
-
-            .about {
-                grid-template-columns: 1fr;
-            }
-
-            nav ul {
-                display: none;
-            }
-        }
-    </style>
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+</style>
 </head>
-
 <body>
 
-    <nav>
-        <div class="logo">VS.</div>
+<div class="field"></div>
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+<div class="grain"></div>
 
+<nav class="glass">
+  <div class="brand"><span class="dot"></span>VS</div>
+  <ul>
+    <li><a href="#about" class="navlink">About</a></li>
+    <li><a href="#skills" class="navlink">Skills</a></li>
+    <li><a href="#experience" class="navlink">Experience</a></li>
+    <li><a href="#projects" class="navlink">Projects</a></li>
+    <li><a href="#contact" class="navlink">Contact</a></li>
+  </ul>
+  <a href="#contact" class="contact-pill">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="kicker"><span class="ping"></span>Available for opportunities · Bengaluru, India</div>
+      <h1>Vikas Singh<br><span class="accent">builds mobile</span></h1>
+      <div class="role-line"><span id="typed"></span><span class="cursor"></span></div>
+      <p class="lede">React Native developer focused on cross-platform apps that feel native — clean state management, fast APIs, and interfaces people actually enjoy using. Currently shipping production apps at Webmaster Infotech.</p>
+      <div class="cta-row">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><b>1+ yr</b><span>Experience</span></div>
+        <div class="stat"><b>9</b><span>Apps Shipped</span></div>
+        <div class="stat"><b>2</b><span>Companies</span></div>
+      </div>
+    </div>
+
+    <div class="hero-card-wrap">
+      <div class="orbit-ring r1"></div>
+      <div class="orbit-ring r2"></div>
+      <div class="orb-chip glass" style="top:2%;left:6%;">React Native</div>
+      <div class="orb-chip glass" style="top:14%;right:0%;">Redux Toolkit</div>
+      <div class="orb-chip glass" style="bottom:8%;left:0%;">Firebase</div>
+      <div class="orb-chip glass" style="bottom:0%;right:8%;">REST APIs</div>
+      <div class="core-card">
+        <div class="avatar">VS</div>
+        <b>Vikas Singh</b>
+        <span>React Native Developer</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="hidden">
+  <div class="eyebrow">01 — About</div>
+  <h2 class="title">A developer who <span class="accent">sweats the details</span></h2>
+  <div class="about-grid">
+    <div class="glass">
+      <p class="lede" style="max-width:none;">React Native Developer with over a year of experience building and maintaining cross-platform mobile applications using React Native, Redux Toolkit, REST APIs, and AsyncStorage. I care about scalable architecture as much as smooth UI — from secure storage and deep linking to Firebase push notifications and auth flows. Outside of app work, I keep sharpening my problem-solving through Data Structures & Algorithms.</p>
+    </div>
+    <div class="glass">
+      <div class="fact-list">
+        <div class="fact"><span class="k">Location</span><span class="v">Koramangala, Bangalore</span></div>
+        <div class="fact"><span class="k">Role</span><span class="v">React Native Developer</span></div>
+        <div class="fact"><span class="k">Current company</span><span class="v">Webmaster Infotech</span></div>
+        <div class="fact"><span class="k">Education</span><span class="v">B.E. Computer Science</span></div>
+        <div class="fact"><span class="k">Focus</span><span class="v">Mobile · APIs · DSA</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="hidden">
+  <div class="eyebrow">02 — Skills</div>
+  <h2 class="title">Tools I reach for</h2>
+  <div class="glass" style="padding:36px;">
+    <div class="skill-groups">
+      <div>
+        <div class="skill-cat-label">Core / Framework</div>
+        <div class="chip-row">
+          <div class="chip">React Native</div>
+          <div class="chip">JavaScript (ES6+)</div>
+          <div class="chip">Native Modules & Components</div>
+          <div class="chip">Redux Toolkit</div>
+        </div>
+      </div>
+      <div>
+        <div class="skill-cat-label">Integration / Platform</div>
+        <div class="chip-row">
+          <div class="chip">REST API Integration</div>
+          <div class="chip">Firebase Auth</div>
+          <div class="chip">Push Notifications</div>
+          <div class="chip">Deep Linking</div>
+          <div class="chip">AsyncStorage & Secure Storage</div>
+        </div>
+      </div>
+      <div>
+        <div class="skill-cat-label">Craft / Fundamentals</div>
+        <div class="chip-row">
+          <div class="chip">Performance Optimization</div>
+          <div class="chip">Data Structures & Algorithms</div>
+          <div class="chip">Problem Solving</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="hidden">
+  <div class="eyebrow">03 — Experience</div>
+  <h2 class="title">Where I've worked</h2>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="glass">
+        <div class="tl-head">
+          <div>
+            <div class="tl-role">React Native Developer</div>
+            <div class="tl-co">Webmaster Infotech</div>
+          </div>
+          <div class="tl-date">Jul 2024 — Feb 2026</div>
+        </div>
         <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
+          <li>Developed and maintained cross-platform mobile applications using React Native.</li>
+          <li>Integrated REST APIs and implemented Redux for scalable state management.</li>
+          <li>Optimized app performance and resolved bugs to improve stability.</li>
+          <li>Collaborated with cross-functional teams to deliver high-quality mobile solutions.</li>
         </ul>
-    </nav>
-
-    <section class="hero">
-        <div class="hero-content">
-            <h1>Hello, I'm <span>Vikash Singh</span></h1>
-            <div class="typing"></div>
-
-            <p>
-                React Native Developer with 1+ years of experience creating
-                high-performance mobile applications with beautiful UI and smooth UX.
-            </p>
-
-            <a href="#contact" class="btn">Hire Me</a>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="glass">
+        <div class="tl-head">
+          <div>
+            <div class="tl-role">React Native Intern</div>
+            <div class="tl-co">Desire Infotech</div>
+          </div>
+          <div class="tl-date">Jul 2023 — Dec 2023</div>
         </div>
-    </section>
+        <ul>
+          <li>Assisted in developing React Native mobile applications and implemented UI screens.</li>
+          <li>Integrated REST APIs and fixed bugs, gaining hands-on production experience.</li>
+          <li>Collaborated with the team on end-to-end mobile app delivery.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <section id="about" class="hidden">
-        <h2 class="title">About Me</h2>
+<!-- PROJECTS -->
+<section id="projects" class="hidden">
+  <div class="eyebrow">04 — Projects</div>
+  <h2 class="title">Things I've shipped</h2>
+  <div class="proj-grid">
 
-        <div class="about">
-            <div class="card">
-                <h3>Who Am I?</h3>
-                <p>
-                    I specialize in React Native development, API integration,
-                    state management, animations, and modern mobile app design.
-                </p>
-            </div>
+    <div class="glass proj-card">
+      <div class="proj-top"><div class="proj-icon">KF</div><div class="proj-tag">CLIENT MGMT</div></div>
+      <h3>Korat Films</h3>
+      <p>Client management app for a film studio — booking history, payments, and project records in one place.</p>
+    </div>
 
-            <div class="card">
-                <h3>Experience</h3>
-                <p>
-                    ✔ React Native Development<br>
-                    ✔ API Integration<br>
-                    ✔ Firebase<br>
-                    ✔ Redux Toolkit<br>
-                    ✔ Android & iOS Deployment
-                </p>
-            </div>
-        </div>
-    </section>
+    <div class="glass proj-card">
+      <div class="proj-top"><div class="proj-icon">WM</div><div class="proj-tag">HR / STAFF</div></div>
+      <h3>Web Masters Staff App</h3>
+      <p>Staff management app for tracking employee details, attendance, tasks, and performance.</p>
+    </div>
 
-    <section id="skills" class="hidden">
-        <h2 class="title">Skills</h2>
+    <div class="glass proj-card">
+      <div class="proj-top"><div class="proj-icon">GM</div><div class="proj-tag">SALES</div></div>
+      <h3>Gujarat Marketing App</h3>
+      <p>Manages customer orders, wholesale sales, and staff attendance across a growing sales business.</p>
+    </div>
 
-        <div class="card">
+    <div class="glass proj-card">
+      <div class="proj-top"><div class="proj-icon">ER</div><div class="proj-tag">FLEET</div></div>
+      <h3>Easy Reppo</h3>
+      <p>Vehicle management app for RTO and finance teams to track repossession status and documents in real time.</p>
+    </div>
 
-            <div class="skill">
-                <h4>React Native</h4>
-                <div class="progress"><span style="width:95%"></span></div>
-            </div>
+    <div class="glass proj-card">
+      <div class="proj-top"><div class="proj-icon">LM</div><div class="proj-tag">EDUCATION</div></div>
+      <h3>Lucky Motor Driving School</h3>
+      <p>Platform for driving school students and instructors to manage attendance, leave, and complaints.</p>
+    </div>
 
-            <div class="skill">
-                <h4>JavaScript</h4>
-                <div class="progress"><span style="width:90%"></span></div>
-            </div>
+    <div class="glass proj-card">
+      <div class="proj-top"><div class="proj-icon">BS</div><div class="proj-tag">COMMUNITY</div></div>
+      <h3>Bajrang Sena App</h3>
+      <p>Community platform to add, manage, and view member details anytime, anywhere.</p>
+    </div>
 
-            <div class="skill">
-                <h4>HTML/CSS</h4>
-                <div class="progress"><span style="width:92%"></span></div>
-            </div>
+    <div class="glass proj-card">
+      <div class="proj-top"><div class="proj-icon">VG</div><div class="proj-tag">E-COMMERCE</div></div>
+      <h3>VG Stationary App</h3>
+      <p>Online shopping app for stationery and office supplies, built for browsing and quick checkout.</p>
+    </div>
 
-            <div class="skill">
-                <h4>API Integration</h4>
-                <div class="progress"><span style="width:88%"></span></div>
-            </div>
+    <div class="glass proj-card">
+      <div class="proj-top"><div class="proj-icon">BK</div><div class="proj-tag">E-COMMERCE</div></div>
+      <h3>Bekary App</h3>
+      <p>Online bakery app for ordering cakes, pastries, and desserts for everyday and special occasions.</p>
+    </div>
 
-        </div>
-    </section>
+    <div class="glass proj-card">
+      <div class="proj-top"><div class="proj-icon">XV</div><div class="proj-tag">MEDIA</div></div>
+      <h3>XV Player</h3>
+      <p>Self-made, high-performance video player supporting multiple formats — MP4, MKV, AVI.</p>
+    </div>
 
-    <section id="projects" class="hidden">
-        <h2 class="title">Projects</h2>
+  </div>
+</section>
 
-        <div class="projects">
+<!-- EDUCATION -->
+<section id="education" class="hidden">
+  <div class="eyebrow">05 — Education</div>
+  <h2 class="title">Academic background</h2>
+  <div class="glass edu-card">
+    <div>
+      <div class="deg">Bachelor of Engineering (B.E.) — Computer Science</div>
+      <div class="school">Gujarat Technological University</div>
+    </div>
+    <div class="yrs">2019 — 2023</div>
+  </div>
+</section>
 
-            <div class="project-card">
-                <h3>Quotation Management App</h3>
-                <p>
-                    Complete quotation system with Add, Update, Delete and API Integration.
-                </p>
-            </div>
+<!-- CONTACT -->
+<section id="contact" class="hidden">
+  <div class="glass contact-card">
+    <div class="eyebrow" style="justify-content:center;">06 — Contact</div>
+    <h2>Let's build something for mobile.</h2>
+    <p>Open to full-time React Native roles and freelance projects. Reach out — usually reply within a day.</p>
+    <div class="contact-links">
+      <a class="clink" href="mailto:vksingh9924@gmail.com">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        vksingh9924@gmail.com
+      </a>
+      <a class="clink" href="tel:+917701896497">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        +91 77018 96497
+      </a>
+      <a class="clink" href="#">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a class="clink" href="#">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        GitHub
+      </a>
+      <a class="clink" href="#">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114l5.406-5.788a1.38 1.38 0 0 0-.05-1.945A1.374 1.374 0 0 0 13.483 0z"/></svg>
+        LeetCode
+      </a>
+    </div>
+  </div>
+</section>
 
-            <div class="project-card">
-                <h3>Restaurant Order System</h3>
-                <p>
-                    Modern ordering system with dashboard and live order tracking.
-                </p>
-            </div>
+<footer>© 2026 <span>Vikas Singh</span> — Designed with liquid glass. Built with React Native in mind.</footer>
 
-            <div class="project-card">
-                <h3>Service Booking App</h3>
-                <p>
-                    AC, Washing Machine & Home Appliance Service Booking Platform.
-                </p>
-            </div>
+<script>
+  // typing effect
+  const roles = ["React Native Developer","Mobile App Engineer","Cross-Platform Craftsman","API & Redux Enthusiast"];
+  let ri = 0, ci = 0, deleting = false;
+  const typedEl = document.getElementById('typed');
+  function type(){
+    const word = roles[ri];
+    typedEl.textContent = deleting ? word.substring(0, ci--) : word.substring(0, ci++);
+    if(!deleting && ci === word.length + 1){ deleting = true; setTimeout(type, 1200); return; }
+    if(deleting && ci === 0){ deleting = false; ri = (ri+1) % roles.length; }
+    setTimeout(type, deleting ? 40 : 85);
+  }
+  type();
 
-        </div>
-    </section>
+  // scroll reveal
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('show'); });
+  }, {threshold:.15});
+  document.querySelectorAll('.hidden').forEach(el=>io.observe(el));
 
-    <section id="contact" class="contact hidden">
-        <h2 class="title">Contact Me</h2>
+  // active nav link on scroll
+  const navlinks = document.querySelectorAll('.navlink');
+  const sections = [...navlinks].map(l => document.querySelector(l.getAttribute('href')));
+  window.addEventListener('scroll', ()=>{
+    let idx = 0;
+    sections.forEach((s,i)=>{ if(s && window.scrollY >= s.offsetTop - 200) idx = i; });
+    navlinks.forEach(l=>l.classList.remove('active'));
+    if(navlinks[idx]) navlinks[idx].classList.add('active');
+  });
 
-        <div class="card">
-            <p>Email : vikash@example.com</p>
-            <p>Phone : +91 XXXXXXXXXX</p>
-            <p>Location : India</p>
+  // liquid glass specular highlight — track pointer per card
+  document.querySelectorAll('.glass').forEach(card=>{
+    card.addEventListener('mousemove', e=>{
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+      card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+    });
+  });
 
-            <a href="#">LinkedIn</a> |
-            <a href="#">GitHub</a>
-        </div>
-    </section>
-
-    <footer>
-        © 2026 Vikash Singh | React Native Developer
-    </footer>
-
-    <script>
-
-        const texts = [
-            "React Native Developer",
-            "Mobile App Developer",
-            "Frontend Developer",
-            "UI/UX Enthusiast"
-        ];
-
-        let index = 0;
-        let charIndex = 0;
-        let currentText = "";
-        let isDeleting = false;
-
-        function type() {
-
-            const typing = document.querySelector(".typing");
-
-            if (index >= texts.length) {
-                index = 0;
-            }
-
-            currentText = texts[index];
-
-            if (!isDeleting) {
-                typing.textContent =
-                    currentText.substring(0, charIndex++);
-
-                if (charIndex > currentText.length) {
-                    isDeleting = true;
-                    setTimeout(type, 1000);
-                    return;
-                }
-            }
-            else {
-                typing.textContent =
-                    currentText.substring(0, charIndex--);
-
-                if (charIndex < 0) {
-                    isDeleting = false;
-                    index++;
-                }
-            }
-
-            setTimeout(type, isDeleting ? 50 : 100);
-        }
-
-        type();
-
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("show");
-                }
-            });
-        });
-
-        document.querySelectorAll(".hidden").forEach(el => {
-            observer.observe(el);
-        });
-
-        window.addEventListener("load", () => {
-            document.querySelectorAll(".progress span")
-                .forEach(bar => {
-                    const width = bar.style.width;
-                    bar.style.width = "0";
-                    setTimeout(() => {
-                        bar.style.width = width;
-                    }, 500);
-                });
-        });
-
-    </script>
+  // subtle parallax on hero orbit
+  const wrap = document.querySelector('.hero-card-wrap');
+  if(wrap){
+    document.addEventListener('mousemove', e=>{
+      const x = (e.clientX / window.innerWidth - .5) * 14;
+      const y = (e.clientY / window.innerHeight - .5) * 14;
+      wrap.style.transform = `translate(${x}px, ${y}px)`;
+    });
+  }
+</script>
 
 </body>
-
 </html>
